@@ -4,6 +4,8 @@ A skill for Claude Code and Codex that looks up film and TV shoots planned on Ch
 
 Ask either assistant something like "Is anything filming on my block this weekend?" or "Any movie shoots near Wrigley Field next week?". The skill searches the permits and answers with the project names, dates, blocks and parking or closure notes as filed.
 
+<img src="docs/sample-answer.png" width="640" alt="Sample answer for Dec 7–13, 2026: seven Chicago filming permits with their dates, titles as filed, best guesses about each production, and addresses">
+
 ## What it does
 
 - Shows the filed title alongside a labeled best guess about the production or activity, with the clue behind it. Each displayed permit or application number links to a table of its city records on the Chicago Data Portal.
