@@ -1,8 +1,8 @@
 # chicago-filming
 
-A Claude skill that looks up film and TV shoots planned on Chicago streets. It reads the City of Chicago's public [filming permits dataset](https://data.cityofchicago.org/d/c2az-nhru).
+A skill for Claude Code and Codex that looks up film and TV shoots planned on Chicago streets. It reads the City of Chicago's public [filming permits dataset](https://data.cityofchicago.org/d/c2az-nhru).
 
-Ask Claude something like "Is anything filming on my block this weekend?" or "Any movie shoots near Wrigley Field next week?". The skill searches the permits and answers with the project names, dates, blocks and parking or closure notes as filed.
+Ask either assistant something like "Is anything filming on my block this weekend?" or "Any movie shoots near Wrigley Field next week?". The skill searches the permits and answers with the project names, dates, blocks and parking or closure notes as filed.
 
 ## What it does
 
@@ -15,12 +15,25 @@ Ask Claude something like "Is anything filming on my block this weekend?" or "An
 
 ## Install
 
-The skill is the whole folder: `SKILL.md` and `scripts/lookup.py`.
+The skill needs Python 3.9 or later with time-zone data and internet access to the Chicago Data Portal. It uses the Python standard library.
 
-- **Claude Code:** copy the folder to `~/.claude/skills/chicago-filming`.
-- **Claude apps:** zip the folder and upload it as a custom skill.
+For Claude Code, run:
 
-It needs Python 3.9 or later and internet access. It uses only the standard library.
+```bash
+git clone https://github.com/16arsal/chicago-filming.git ~/.claude/skills/chicago-filming
+```
+
+Then ask: `/chicago-filming What's filming on my block this weekend?`
+
+For Codex, run:
+
+```bash
+git clone https://github.com/16arsal/chicago-filming.git ~/.codex/skills/chicago-filming
+```
+
+Then ask: `$chicago-filming What's filming near Wrigley Field this weekend?`
+
+If you already have the repo locally, you can link that checkout into either skills directory. For Claude apps that support custom skill uploads, zip the skill folder and upload it.
 
 ## Run the script yourself
 
