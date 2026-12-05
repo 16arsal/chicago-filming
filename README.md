@@ -6,9 +6,10 @@ Ask Claude something like "Is anything filming on my block this weekend?" or "An
 
 ## What it does
 
+- Shows the filed title alongside a labeled best guess about the production or activity, with the clue behind it. Each displayed permit or application number links to its matching city records.
 - Searches by date, street, house block, or distance from a point. Wrigley Field has a built-in shortcut.
 - Understands relative dates such as "this weekend" or "next week", always in Chicago time.
-- Lists issued permits and, separately, applications the city hasn't approved yet. The city often issues a permit on the day work starts, so pending applications are an early sign of what's coming.
+- Shows issued permits and pending applications in one table, with `(pending)` beside the dates of each application awaiting approval. The city often issues a permit on the day work starts, so pending applications are an early sign of what's coming.
 - Handles common street spellings, including "MLK Dr", "LaSalle", "Saint Louis Ave", "Lower Wacker" and "Lake Shore Dr", and suggests corrections for misspelled streets.
 - Never requests applicants' names or contact details, which the city dataset also holds.
 

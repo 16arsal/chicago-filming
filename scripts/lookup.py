@@ -284,6 +284,11 @@ def distance_miles(lat, lon, center):
 
 # ---------------------------------------------------------------- report
 
+def permit_url(number):
+    # One application can span several location rows. Keep the same public fields as the lookup.
+    return API + "?" + urlencode({"applicationnumber": number, "$select": FIELDS})
+
+
 def new_permit(row, status):
     permit = {"permit": row["applicationnumber"], "project_as_filed": project_name(row)}
     if status == "pending":
@@ -328,6 +333,8 @@ def finish(permits, row_counts, filtered, limit, today):
             permit["more_locations_not_listed"] = len(permit["locations"]) - MAX_LOCATIONS
             del permit["locations"][MAX_LOCATIONS:]
     shown = ordered if not limit else ordered[:limit]
+    for permit in shown:
+        permit["permit_url"] = permit_url(permit["permit"])
     return ordered, shown, len(ordered) - len(shown)
 
 
@@ -371,7 +378,8 @@ def report(start, end, street=None, area=None, limit=25, window_label=None, toda
                 unlocated_count += 1
                 listed = examples[status]
                 if len(listed) < UNLOCATED_LISTED and all(e["block"] != block for e in listed):
-                    listed.append({"permit": number, "status": status, "block": block})
+                    listed.append({"permit": number, "permit_url": permit_url(number),
+                                   "status": status, "block": block})
                 continue
             if miles > area["radius"]:
                 continue

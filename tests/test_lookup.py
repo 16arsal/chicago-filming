@@ -3,6 +3,7 @@ import os
 import sys
 import unittest
 from datetime import date
+from urllib.parse import parse_qs, urlsplit
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -172,6 +173,15 @@ class Report(unittest.TestCase):
         self.assertNotIn("other_locations_outside_filter", result["permits"][0])
         self.assertEqual(result["summary"]["permits_active_by_day"]["issued"]["2026-12-04"], 1)
         self.assertEqual(result["summary"]["permits_active_by_day"]["issued"]["2026-12-03"], 0)
+
+    def test_record_links_use_exact_application_and_public_fields(self):
+        result = self.run_report([row("001 & 2"), row("001 & 2", streetname="LAKE"),
+                                  row("3", status="Open", issued=None)])
+        for group, number in [("permits", "001 & 2"), ("pending", "3")]:
+            entry, = result[group]
+            url = urlsplit(entry["permit_url"])
+            self.assertEqual(url._replace(query="").geturl(), lookup.API)
+            self.assertEqual(parse_qs(url.query), {"applicationnumber": [number], "$select": [lookup.FIELDS]})
 
     def test_lapsed_applications_are_not_pending(self):
         result = self.run_report([
