@@ -6,7 +6,7 @@ Ask either assistant something like "Is anything filming on my block this weeken
 
 ## What it does
 
-- Shows the filed title alongside a labeled best guess about the production or activity, with the clue behind it. Each displayed permit or application number links to its matching city records.
+- Shows the filed title alongside a labeled best guess about the production or activity, with the clue behind it. Each displayed permit or application number links to a table of its city records on the Chicago Data Portal.
 - Searches by date, street, house block, or distance from a point. Wrigley Field has a built-in shortcut.
 - Understands relative dates such as "this weekend" or "next week", always in Chicago time.
 - Shows issued permits and pending applications in one table, with `(pending)` beside the dates of each application awaiting approval. The city often issues a permit on the day work starts, so pending applications are an early sign of what's coming.

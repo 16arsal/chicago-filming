@@ -1,9 +1,10 @@
 """Offline tests for scripts/lookup.py. Run from the skill folder: python3 -m unittest discover tests"""
 import os
+import re
 import sys
 import unittest
 from datetime import date
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import unquote
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
@@ -176,12 +177,15 @@ class Report(unittest.TestCase):
 
     def test_record_links_use_exact_application_and_public_fields(self):
         result = self.run_report([row("001 & 2"), row("001 & 2", streetname="LAKE"),
-                                  row("3", status="Open", issued=None)])
-        for group, number in [("permits", "001 & 2"), ("pending", "3")]:
+                                  row("O'3", status="Open", issued=None)])
+        for group, number in [("permits", "001 & 2"), ("pending", "O'3")]:
             entry, = result[group]
-            url = urlsplit(entry["permit_url"])
-            self.assertEqual(url._replace(query="").geturl(), lookup.API)
-            self.assertEqual(parse_qs(url.query), {"applicationnumber": [number], "$select": [lookup.FIELDS]})
+            prefix, _, encoded = entry["permit_url"].rpartition("/")
+            self.assertEqual(prefix, "https://data.cityofchicago.org/d/c2az-nhru/explore/query")
+            self.assertNotRegex(encoded, r"[/?#&'\s]")
+            query = re.fullmatch(r"SELECT (.+) WHERE applicationnumber = '((?:[^']|'')*)'", unquote(encoded))
+            self.assertEqual(query[1].split(", "), lookup.FIELDS.split(","))
+            self.assertEqual(query[2].replace("''", "'"), number)
 
     def test_lapsed_applications_are_not_pending(self):
         result = self.run_report([

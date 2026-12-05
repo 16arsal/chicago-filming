@@ -31,7 +31,7 @@ Use only this script for permit data. The city dataset also holds applicants' na
 - `lapsed_unissued_applications` counts applications that ended without ever being issued. Don't list them or treat them as filming.
 - Both lists show permits still running or upcoming first, then past ones, most recent first.
 - Each permit has these fields:
-  - `permit_url` opens the official city rows for this application number, including its other blocks.
+  - `permit_url` opens a table on the City of Chicago Data Portal with every row for this application number, including its other blocks.
   - `project_as_filed`: null means "project title unlisted". The city cuts names off at 30 characters.
   - `scheduled_start` and `scheduled_end`: a time of day appears only when one was filed.
   - `locations`: each has a `block`, and usually the applicant's `detail`, such as "Parking for production vehicles" or "Full closure 7pm–2am". Read closures and parking from `detail`. `street_closure` has been empty on every permit since 2020, so a missing value means unknown, not "no closure".

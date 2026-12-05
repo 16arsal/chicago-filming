@@ -11,12 +11,13 @@ import sys
 import time
 from datetime import date, datetime, timedelta
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
 API = "https://data.cityofchicago.org/resource/c2az-nhru.json"
 DATASET_PAGE = "https://data.cityofchicago.org/d/c2az-nhru"
+EXPLORE = DATASET_PAGE + "/explore/query/"
 # Contact names and addresses in this dataset are deliberately never requested.
 FIELDS = ("applicationnumber,applicationname,applicationstartdate,applicationenddate,"
           "applicationissueddate,applicationstatus,currentmilestone,streetnumberfrom,"
@@ -285,8 +286,11 @@ def distance_miles(lat, lon, center):
 # ---------------------------------------------------------------- report
 
 def permit_url(number):
-    # One application can span several location rows. Keep the same public fields as the lookup.
-    return API + "?" + urlencode({"applicationnumber": number, "$select": FIELDS})
+    # A readable table on the city's portal with every location row of this application, limited
+    # to the same public fields as the lookup. SoQL escapes a quote in a string by doubling it.
+    soql = "SELECT {} WHERE applicationnumber = '{}'".format(
+        FIELDS.replace(",", ", "), number.replace("'", "''"))
+    return EXPLORE + quote(soql, safe="")
 
 
 def new_permit(row, status):
